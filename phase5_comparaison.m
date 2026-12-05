@@ -1,5 +1,5 @@
 %% ============================================================
-%  FILTRUM - Phase 5 : Comparaison globale des méthodes
+%  FILTRUM - Phase 5: Overall comparison of the methods
 %% ============================================================
 clear; clc; close all;
 if ~exist('figures', 'dir'), mkdir('figures'); end
@@ -10,40 +10,40 @@ I  = load('data/iir_resultats.mat');
 Lm = load('data/lms_resultats.mat');
 snr_dB = @(s, n) 10*log10(sum(s.^2) / sum(n.^2));
 
-%% 1) Tableau récapitulatif des SNR
-noms   = {'Bruit blanc'; 'Bruit secteur'; 'Ton 1 kHz'};
+%% 1) SNR summary table
+noms   = {'White noise'; 'Mains hum'; '1 kHz tone'};
 snr_in = [snr_dB(S.x, S.b_blanc); snr_dB(S.x, S.b_secteur); snr_dB(S.x, S.b_ton)];
 
 snr_fir   = F.snr_out(:);
 snr_bw    = I.snr_bw(:);
 snr_notch = I.snr_notch(:);
-snr_nlms  = [Lm.snr_tot(Lm.ib); NaN; NaN];   % NLMS testé sur le bruit blanc (2 micros)
+snr_nlms  = [Lm.snr_tot(Lm.ib); NaN; NaN];   % NLMS tested on white noise (2 mics)
 
 T = table(noms, snr_in, snr_fir, snr_bw, snr_notch, snr_nlms, ...
-    'VariableNames', {'Bruit', 'Entree', 'FIR', 'Butterworth', 'Notch', 'NLMS'});
-disp('--- SNR de sortie (dB) ---');
+    'VariableNames', {'Noise', 'Input', 'FIR', 'Butterworth', 'Notch', 'NLMS'});
+disp('--- Output SNR (dB) ---');
 disp(T);
 
-G = [snr_fir, snr_bw, snr_notch, snr_nlms] - snr_in;   % gains en dB
+G = [snr_fir, snr_bw, snr_notch, snr_nlms] - snr_in;   % gains in dB
 T_gain = table(noms, G(:,1), G(:,2), G(:,3), G(:,4), ...
-    'VariableNames', {'Bruit', 'Gain_FIR', 'Gain_Butterworth', 'Gain_Notch', 'Gain_NLMS'});
-disp('--- Gain en SNR (dB) ---');
+    'VariableNames', {'Noise', 'Gain_FIR', 'Gain_Butterworth', 'Gain_Notch', 'Gain_NLMS'});
+disp('--- SNR gain (dB) ---');
 disp(T_gain);
 
 writetable(T,      'resultats_snr.csv');
 writetable(T_gain, 'resultats_gain.csv');
 
-%% 2) Figure : gain en SNR par méthode
-figure('Name', 'Comparaison des gains', 'Position', [100 100 900 500]);
-G_plot = G;  G_plot(isnan(G_plot)) = 0;     % méthode non applicable -> barre vide
+%% 2) Figure: SNR gain per method
+figure('Name', 'Gain comparison', 'Position', [100 100 900 500]);
+G_plot = G;  G_plot(isnan(G_plot)) = 0;     % method not applicable -> empty bar
 bh = bar(G_plot);
 set(gca, 'XTickLabel', noms);
-ylabel('Gain en SNR (dB)');
-title('Gain en SNR obtenu par chaque méthode');
-legend('FIR ordre 400', 'IIR Butterworth ordre 8', 'Notch IIR', 'NLMS (L = 32)', ...
+ylabel('SNR gain (dB)');
+title('SNR gain achieved by each method');
+legend('FIR order 400', 'IIR Butterworth order 8', 'IIR Notch', 'NLMS (L = 32)', ...
     'Location', 'northeast');
 grid on;
-for j = 1:numel(bh)                          % valeurs au-dessus des barres
+for j = 1:numel(bh)                          % values above the bars
     for i = 1:3
         if ~isnan(G(i, j))
             text(bh(j).XEndPoints(i), max(G_plot(i, j), 0) + 1, ...
@@ -53,38 +53,38 @@ for j = 1:numel(bh)                          % valeurs au-dessus des barres
 end
 exportgraphics(gcf, 'figures/fig16_comparaison_gains.png', 'Resolution', 150);
 
-%% 3) Coût de calcul (important pour l'implémentation FPGA)
+%% 3) Computational cost (important for FPGA implementation)
 L = Lm.L;
-methode = {'FIR passe-bande'; 'IIR Butterworth'; 'Notch secteur (x3)'; 'Notch 1 kHz'; 'NLMS'};
+methode = {'Band-pass FIR'; 'IIR Butterworth'; 'Mains notch (x3)'; '1 kHz notch'; 'NLMS'};
 coeffs  = [numel(F.b); 5*size(I.sos_bw,1); 5*size(I.sos_h,1); 5*size(I.sos_t,1); L];
 mult    = [numel(F.b); 5*size(I.sos_bw,1); 5*size(I.sos_h,1); 5*size(I.sos_t,1); 3*L];
-phase   = {'Linéaire'; 'Non linéaire'; 'Non linéaire'; 'Non linéaire'; 'Variable'};
-stable  = {'Toujours'; 'Si |pôles| < 1'; 'Si |pôles| < 1'; 'Si |pôles| < 1'; 'Si 0 < mu < 2'};
+phase   = {'Linear'; 'Nonlinear'; 'Nonlinear'; 'Nonlinear'; 'Variable'};
+stable  = {'Always'; 'If |poles| < 1'; 'If |poles| < 1'; 'If |poles| < 1'; 'If 0 < mu < 2'};
 
 Cout = table(methode, coeffs, mult, phase, stable, ...
-    'VariableNames', {'Methode', 'Coefficients', 'Mult_par_echantillon', 'Phase', 'Stabilite'});
-disp('--- Coût de calcul ---');
+    'VariableNames', {'Method', 'Coefficients', 'Mult_per_sample', 'Phase', 'Stability'});
+disp('--- Computational cost ---');
 disp(Cout);
 writetable(Cout, 'resultats_cout.csv');
 
-%% 4) Conclusion automatique
-fprintf('\n--- Meilleure méthode par type de bruit ---\n');
+%% 4) Automatic conclusion
+fprintf('\n--- Best method per noise type ---\n');
 mnames = {'FIR', 'Butterworth', 'Notch', 'NLMS'};
 for i = 1:3
     [gmax, j] = max(G(i, :));
     fprintf('%-14s : %-12s (gain = %.1f dB)\n', noms{i}, mnames{j}, gmax);
 end
-fprintf('\nTableaux exportés : resultats_snr.csv, resultats_gain.csv, resultats_cout.csv\n');
-disp('Phase 5 terminée.');
+fprintf('\nExported tables: resultats_snr.csv, resultats_gain.csv, resultats_cout.csv\n');
+disp('Phase 5 complete.');
 
-%% 5) Écoute : meilleure méthode pour chaque bruit
+%% 5) Playback: best method for each noise
 sons = {
-    'Bruit blanc - avant',            Lm.d
-    'Bruit blanc - après NLMS',       Lm.e_best
-    'Bruit secteur - avant',          S.x_secteur
-    'Bruit secteur - après Notch',    I.y_notch{2}
-    'Ton 1 kHz - avant',              S.x_ton
-    'Ton 1 kHz - après Notch',        I.y_notch{3}
+    'White noise - before',           Lm.d
+    'White noise - after NLMS',       Lm.e_best
+    'Mains hum - before',             S.x_secteur
+    'Mains hum - after Notch',        I.y_notch{2}
+    '1 kHz tone - before',            S.x_ton
+    '1 kHz tone - after Notch',       I.y_notch{3}
     };
 for k = 1:size(sons, 1)
     s = 0.9 * sons{k, 2} / max(abs(sons{k, 2}));
