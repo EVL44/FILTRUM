@@ -1,0 +1,9 @@
+# MATLAB / Simulink temporaires
+*.asv
+*.autosave
+*.slxc
+slprj/
+*.mexw64
+
+# Données générées par les scripts (recréées en lançant les phases)
+data/*.mat

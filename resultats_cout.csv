@@ -1,0 +1,6 @@
+Methode,Coefficients,Mult_par_echantillon,Phase,Stabilite
+FIR passe-bande,401,401,Linéaire,Toujours
+IIR Butterworth,20,20,Non linéaire,Si |pôles| < 1
+Notch secteur (x3),15,15,Non linéaire,Si |pôles| < 1
+Notch 1 kHz,5,5,Non linéaire,Si |pôles| < 1
+NLMS,32,96,Variable,Si 0 < mu < 2
