@@ -222,7 +222,7 @@ Each script generates its figures in `figures/` and **plays the before / after a
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-abdelouahed--id-0A66C2?logo=linkedin)](https://linkedin.com/in/abdelouahed-id)
 [![Portfolio](https://img.shields.io/badge/Portfolio-abdelouahed.vercel.app-black)](https://abdelouahed.vercel.app)
 
-**Najzdev**
+**Hamza Labbaalli - Najzdev**
 
 [![GitHub](https://img.shields.io/badge/GitHub-najzdev-181717?logo=github)](https://github.com/najzdev)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-najzdev-0A66C2?logo=linkedin)](https://linkedin.com/in/najzdev)
