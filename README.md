@@ -207,12 +207,21 @@ Each script generates its figures in `figures/` and **plays the before / after a
 
 ---
 
-## 👤 Author
+## 👥 Authors & Supervision
 
-**Abdelouahed ID-BOUBRIK** - Master IISE, Faculty of Sciences Agadir
-**HAMZA LABBAALLI** - Master IISE, Faculty of Sciences Agadir
-Supervised by **Pr. El Farnane** - Module *FPGA, VHDL & Digital Signal Processing*
+- **Abdelouahed ID-BOUBRIK** - Master IISE, Faculty of Sciences Agadir
+- **Hamza Labbaalli** - Master IISE, Faculty of Sciences Agadir
+- **Supervisor:** **Pr. El Farnane** - *FPGA, VHDL & Digital Signal Processing*
+
+**Project**
 
 [![GitHub](https://img.shields.io/badge/GitHub-EVL44-181717?logo=github)](https://github.com/EVL44)
+
+**Abdelouahed**
+
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-abdelouahed--id-0A66C2?logo=linkedin)](https://linkedin.com/in/abdelouahed-id)
 [![Portfolio](https://img.shields.io/badge/Portfolio-abdelouahed.vercel.app-black)](https://abdelouahed.vercel.app)
+
+**Najzdev**
+
+[![GitHub](https://img.shields.io/badge/GitHub-najzdev-181717?logo=github)](https://github.com/najzdev)
