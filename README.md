@@ -2,7 +2,7 @@
 
 # 🎧 FILTRUM
 
-### Audio noise reduction with digital filters — FIR · IIR · Notch · Adaptive NLMS
+### Audio noise reduction with digital filters - FIR · IIR · Notch · Adaptive NLMS
 
 *Removing mains hum, parasitic tones and white noise from a real voice recording,<br>
 from MATLAB analysis to a validated Simulink model and a fixed-point study for FPGA.*
@@ -21,7 +21,7 @@ from MATLAB analysis to a validated Simulink model and a fixed-point study for F
 ## 📌 Overview
 
 FILTRUM is the innovation project of the **FPGA, VHDL & Digital Signal Processing** module
-(Master IISE — Computer Engineering & Embedded Systems, Faculty of Sciences Agadir, Ibn Zohr University).
+(Master IISE - Computer Engineering & Embedded Systems, Faculty of Sciences Agadir, Ibn Zohr University).
 
 A clean voice is recorded, **three types of controlled noise** are added, and **four filtering
 approaches** are designed, applied and compared by **SNR gain**, **voice fidelity** and **computational cost**.
@@ -51,9 +51,9 @@ flowchart LR
 | Item | Details |
 |---|---|
 | Signal | Real voice recording, mono, **fs = 16 kHz**, 13.8 s (220 960 samples) |
-| White noise *(bruit blanc)* | Gaussian, input SNR = **+5.0 dB** — covers all frequencies |
-| Mains hum *(bruit secteur)* | 50 Hz + harmonics 100 / 150 Hz — input SNR = **−9.9 dB** |
-| Parasitic tone *(ton)* | Pure 1 kHz sine, inside the voice band — input SNR = **−6.2 dB** |
+| White noise *(bruit blanc)* | Gaussian, input SNR = **+5.0 dB** - covers all frequencies |
+| Mains hum *(bruit secteur)* | 50 Hz + harmonics 100 / 150 Hz - input SNR = **−9.9 dB** |
+| Parasitic tone *(ton)* | Pure 1 kHz sine, inside the voice band - input SNR = **−6.2 dB** |
 
 <p align="center">
   <img src="figures/fig2_fft.png" width="85%"><br>
@@ -74,7 +74,7 @@ flowchart LR
 <p align="center">
   <img src="figures/fig4_fir_ordres.png" width="48%">
   <img src="figures/fig8_fir_vs_iir.png" width="48%"><br>
-  <em>Left: effect of the FIR order. Right: FIR vs IIR — magnitude and group delay.</em>
+  <em>Left: effect of the FIR order. Right: FIR vs IIR - magnitude and group delay.</em>
 </p>
 
 ---
@@ -85,17 +85,17 @@ flowchart LR
 
 | Noise | Input | FIR | Butterworth | Notch | NLMS |
 |---|---:|---:|---:|---:|---:|
-| White noise | 5.0 | 6.7 | 6.7 | — | **21.1** |
-| Mains hum | −9.9 | **46.1** | 26.4 | 16.8 | — |
-| Tone 1 kHz | −6.2 | −8.7 | −8.6 | **28.4** | — |
+| White noise | 5.0 | 6.7 | 6.7 | - | **21.1** |
+| Mains hum | −9.9 | **46.1** | 26.4 | 16.8 | - |
+| Tone 1 kHz | −6.2 | −8.7 | −8.6 | **28.4** | - |
 
 ### SNR gain (dB)
 
 | Noise | FIR | Butterworth | Notch | NLMS | 🏆 Best |
 |---|---:|---:|---:|---:|---|
-| White noise | +1.7 | +1.7 | — | **+16.1** | NLMS |
-| Mains hum | **+56.0** | +36.4 | +26.7 | — | FIR (Notch for fidelity) |
-| Tone 1 kHz | −2.5 | −2.4 | **+34.6** | — | Notch |
+| White noise | +1.7 | +1.7 | - | **+16.1** | NLMS |
+| Mains hum | **+56.0** | +36.4 | +26.7 | - | FIR (Notch for fidelity) |
+| Tone 1 kHz | −2.5 | −2.4 | **+34.6** | - | Notch |
 
 <p align="center">
   <img src="figures/fig16_comparaison_gains.png" width="80%">
@@ -209,8 +209,9 @@ Each script generates its figures in `figures/` and **plays the before / after a
 
 ## 👤 Author
 
-**Abdelouahed ID-BOUBRIK** — Master IISE, Faculty of Sciences Agadir
-Supervised by **Pr. El Farnane** — Module *FPGA, VHDL & Digital Signal Processing*
+**Abdelouahed ID-BOUBRIK** - Master IISE, Faculty of Sciences Agadir
+**HAMZA LABBAALLI** - Master IISE, Faculty of Sciences Agadir
+Supervised by **Pr. El Farnane** - Module *FPGA, VHDL & Digital Signal Processing*
 
 [![GitHub](https://img.shields.io/badge/GitHub-EVL44-181717?logo=github)](https://github.com/EVL44)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-abdelouahed--id-0A66C2?logo=linkedin)](https://linkedin.com/in/abdelouahed-id)
