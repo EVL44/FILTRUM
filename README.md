@@ -225,3 +225,5 @@ Each script generates its figures in `figures/` and **plays the before / after a
 **Najzdev**
 
 [![GitHub](https://img.shields.io/badge/GitHub-najzdev-181717?logo=github)](https://github.com/najzdev)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-najzdev-0A66C2?logo=linkedin)](https://linkedin.com/in/najzdev)
+[![Website](https://img.shields.io/badge/Website-najz.dev-black)](https://najz.dev)
